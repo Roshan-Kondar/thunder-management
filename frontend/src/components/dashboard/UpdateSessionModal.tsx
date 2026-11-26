@@ -217,7 +217,7 @@ const UpdateSessionModal = ({ session, onClose }: Props) => {
     const hasNewConfig = (newMember.peopleCount || 0) > 0 || Object.values(newMember.devices).some((arr: number[]) => arr.length > 0);
 
     if (hasNewConfig) {
-        const joinDurationHrs = (session.duration || 0) > 30 ? (session.duration / 60) : 0.5;
+        const joinDurationHrs = (session.duration || 0) > 0.5 ? session.duration : 0.5;
         const baseNewConfig = calculateSessionPrice(joinDurationHrs, totalPeople, mergedDevices, new Date(session.startTime), config);
         const baseOldConfig = calculateSessionPrice(joinDurationHrs, basePeopleForUpdate || 1, currentDeviceMap, new Date(session.startTime), config);
         joinCost = Math.max(0, baseNewConfig - baseOldConfig);
